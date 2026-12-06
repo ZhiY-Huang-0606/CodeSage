@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 MDZS_TOOL_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-MDZS_PROJECT="${MDZS_PROJECT:-/data2/hzy/mdzs}"
-MDZS_PYTHON="${MDZS_PYTHON:-/data2/hzy/conda_envs/madun/bin/python}"
+MDZS_PROJECT="${MDZS_PROJECT:-$(cd -- "$MDZS_TOOL_DIR/.." && pwd)}"
+MDZS_PYTHON="${MDZS_PYTHON:-python}"
 MDZS_ACTION="${1:-status}"
 shift || true
 "$MDZS_PYTHON" -c 'import sys; assert sys.version_info[:2] == (3,10), "请使用现有Python 3.10环境"'
