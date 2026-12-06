@@ -5,7 +5,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
     exit 1
 fi
 
-_mdzs_deepseek_env_file="${1:-/data2/hzy/mdzs/.env}"
+_mdzs_deepseek_env_file="${1:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/.env}"
 if [[ ! -f "$_mdzs_deepseek_env_file" || ! -r "$_mdzs_deepseek_env_file" ]]; then
     printf '%s\n' '新配置文件不存在或不可读；请先运行 create_deepseek_env.py。' >&2
     unset _mdzs_deepseek_env_file
