@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="码盾智审代码安全审计工作台。">
+  <title>审计工作台 · 码盾智审</title>
+  <link rel="stylesheet" href="/static/style.css?v=20261005-pages2">
+  <script defer src="/static/ui_theme.js?v=20261005-pages2"></script>
+  <script defer src="/static/app.js?v=20261005-pages2"></script>
+</head>
+<body data-page="workbench">
+  <a class="skip-link" href="#source">跳到代码输入</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="码盾智审首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 7v8c0 7-5 11-11 14C10 26 5 22 5 15V7L16 3Z" stroke="currentColor" stroke-width="2"/><path d="m13 11-4 5 4 5m6-10 4 5-4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>码盾智审</span>
+      </a>
+      <nav class="header-nav" aria-label="页面导航"><a href="/" aria-current="page">审计工作台</a><a id="results-nav" href="/static/results.html">审计结果</a></nav>
+      <div class="header-actions"><span id="mode" class="service-state" role="status">连接中</span><button id="open-guide" class="text-button" type="button">使用说明</button></div>
+    </div>
+  </header>
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><span class="eyebrow">代码安全 · 分析与复核</span><h1 id="page-title">审计工作台</h1><p>从源码开始，追踪每一处风险。</p></div>
+      <div class="page-steps" aria-label="审计流程"><span class="step-current"><i>01</i>提交代码</span><span><i>02</i>分析与复核</span><span><i>03</i>查看结果</span></div>
+    </section>
+    <form id="audit-form" class="workbench-layout">
+      <section class="panel editor-panel" aria-labelledby="editor-title">
+        <div class="panel-head"><div><h2 id="editor-title">待审计代码</h2><p>粘贴代码，或导入单个源文件</p></div><label class="language-control">语言<select id="language"><option value="python">Python</option><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option></select></label></div>
+        <div class="editor-body">
+          <div class="toolbar"><div class="button-group"><button id="unsafe" class="secondary small" type="button">风险示例</button><button id="safe" class="secondary small" type="button">安全示例</button></div><label class="secondary small file-label">导入源文件<input id="upload" type="file" accept=".py,.c,.h,.cc,.cpp,.cxx,.hpp,.java,.js,.jsx,.ts,.tsx,.txt"></label></div>
+          <div class="code-surface"><div class="code-caption"><span class="file-indicator" aria-hidden="true"></span><span id="file-name">snippet.py</span><span class="code-caption-note">SOURCE CODE</span></div><div class="code-input"><div class="line-gutter" aria-hidden="true"><div id="line-numbers">1</div></div><textarea id="source" aria-label="待审计源码" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="在这里粘贴需要审计的代码…"></textarea></div></div>
+          <div class="editor-meta"><span id="code-stats">0 行 · 0 字符</span><span id="language-label">Python</span></div>
+        </div>
+      </section>
+      <aside class="workbench-aside">
+        <section class="panel submit-panel" aria-labelledby="submit-title"><div class="aside-heading"><span class="eyebrow">准备就绪后提交</span><h2 id="submit-title">开始一次审计</h2><p>分析输入路径、风险触发条件与代码证据，并对结论进行复核。</p></div>
+          <label class="field-label" for="token">网页访问令牌</label><input id="token" class="text-input" type="password" autocomplete="off" spellcheck="false" placeholder="填写服务器的网页访问令牌">
+          <p class="field-help">令牌用于网页访问验证，在本标签页中临时保存。</p>
+          <button id="start" class="primary" type="submit"><span id="start-label">开始审计</span><span aria-hidden="true">→</span></button>
+          <p id="hint" class="form-message" role="status">提交后将进入审计结果页。</p>
+        </section>
+        <section class="process-card" aria-labelledby="process-title"><h2 id="process-title">接下来会发生什么</h2><ol><li><span class="process-number">01</span><div><strong>源码分析</strong><p>沿代码执行路径检查潜在缺陷。</p></div></li><li><span class="process-number">02</span><div><strong>证据复核</strong><p>结合可用上下文，核查风险依据。</p></div></li><li><span class="process-number">03</span><div><strong>完整展示</strong><p>在独立结果页阅读证据与分析，下载报告。</p></div></li></ol></section>
+      </aside>
+    </form>
+    <footer class="site-footer"><span>码盾智审</span><span>代码安全 · 分析与复核</span></footer>
+  </main>
+  <dialog id="usage-guide" class="usage-guide" aria-labelledby="guide-title"><div class="guide-head"><h2 id="guide-title">使用说明</h2><button id="close-guide" type="button" class="text-button" aria-label="关闭说明">关闭</button></div><ol><li>粘贴源码或导入单个文件，选择对应语言。</li><li>填写网页访问令牌，点击“开始审计”。</li><li>结果页会更新任务进度。审计结束后，查看完整证据与分析说明。</li><li>刷新结果页会读取同一任务；返回工作台后可以提交新的审计。</li></ol><button id="guide-done" class="primary" type="button">知道了</button></dialog>
+  <noscript><p class="noscript-note">请启用 JavaScript 后使用审计工作台。</p></noscript>
+</body>
+</html>

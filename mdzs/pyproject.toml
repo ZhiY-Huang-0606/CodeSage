@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "madun-zhishen"
+version = "2.1.0"
+description = "码盾智审：最终 API 审计与网页工作台"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "httpx>=0.28,<1",
+  "pydantic>=2.10,<3", "pydantic-settings>=2.10,<3",
+  "tree-sitter>=0.25,<0.26", "tree-sitter-c>=0.23,<0.25",
+  "tree-sitter-cpp>=0.23,<0.24"
+]
+
+[project.scripts]
+mdzs-web = "mdzs_web.server:main"
+
+[tool.setuptools.packages.find]
+include = ["mdzs_web*"]
